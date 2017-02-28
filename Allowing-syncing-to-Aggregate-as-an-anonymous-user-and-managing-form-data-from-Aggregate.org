@@ -1,0 +1,5 @@
+1. Login to Aggregate as admin (default username: =admin=, password: =aggregate=)
+2. Go to =Site Admin= and =Preferences=
+3. Check box =ODK Tables Syncronization Functionality=
+4. Go to =Permissions=
+5. Check box =Synchronize Tables= for =anonymousUser=

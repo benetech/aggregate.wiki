@@ -1,0 +1,64 @@
+1. Go to “Getting started” and follow instructions:
+
+https://opendatakit.org/use/2_0_tools/older-versions/june-2016-rev-204/application-designer-rev-204/#Summary
+
+
+2.When installing grunt use sudo option:
+
+sudo npm install -g grunt-cli
+sudo npm install --save-dev grunt-contrib-connect serve-static serve-index
+ 
+
+3.Check if grunt was properly installed:
+
+ grunt --version
+ 
+If not and there is command not found exception when you use “grunt” in console try:
+-npm config set prefix /usr/local
+ 
+and then again check with “grunt” command if grunt is found
+ 
+
+4. Install Android SDK using instructions from page above
+
+
+After point 11 when installation is complete type in console:
+sudo apt install adb
+ 
+
+5. Install ODK Application Designer
+
+Download
+
+Unpack it in any location of your home directory
+ 
+
+6. Running ODK Designer
+ 
+grunt --verbose connect:livereload:keepalive
+ 
+Server should start and you put http://localhost:8000/index.html in browser to run application.
+ 
+7. Conversion
+
+Within the Application Designer's folder, create the following directory structure 
+app/config/tables/your_table_id/forms/your_table_id/
+
+Copy the exampleForm.xlsx from app/config/tables/exampleForm/forms/exampleForm/ into this new directory.
+
+Rename the XLSX file to your_table_id.xlsx
+
+Edit the XLSX file and on the settings page, change the value for table_id to your_table_id. Then update the display title for the survey and the form version. Save the changes.
+
+If you have not already, run grunt to launch the Chrome browser and open the Application Designer home page.
+
+Navigate to the XLSX Converter tab, choose this file to convert it. Once converted, choose Save to File System and click OK on the 3 pop-ups that alert you to the saving of 3 files to the file system. 
+The three files that are saved are:
+
+app/config/tables/your_table_id/definition.csv -- defines the user-defined columns in your table,
+
+app/config/tables/your_table_id/properties.csv -- defines the appearance and available detail and list view HTML files for the table,
+
+app/config/tables/your_table_id/forms/your_table_id/formDef.json -- defines the ODK Survey form defined by the XLSX file.
+
+The first two files are written only if the form id matches the table id. That form and the XLSX file define the data table.

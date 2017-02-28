@@ -1,0 +1,100 @@
+Install and setup dependencies:
+1. Install Maven and MySQL.
+2. Install docker: https://docs.docker.com/engine/installation/
+3. Install docker-compose:
+=sudo curl -L "https://github.com/docker/compose/releases/download/1.9.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/bin/docker-compose=
+
+=sudo chmod +x /usr/bin/docker-compose=
+
+4. Install BitRock InstallBuilder with commands then follow the installer: 
+=wget https://installbuilder.bitrock.com/installbuilder-enterprise-16.11.1-linux-x64-installer.run=
+
+=sudo chmod +x installbuilder-enterprise-16.11.1-linux-x64-installer.run=
+
+=./installbuilder-enterprise-16.11.1-linux-x64-installer.run=
+
+2. Go to aggregate repository, then src/main/libs/ and run command: =ant=
+3. Go to aggregate repository, then build/ and run command: =ant=
+4. Create or edit settings.xml file for maven (default directory =~/.m2/= ). Make sure to use your own executable path and root password. Example file:
+
+
+#+BEGIN_EXAMPLE
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                      http://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <servers>
+	<server>
+		<id>local.gae</id>
+		<username>mitchellsundt@gmail.com</username>
+		<password></password>
+	</server>
+  </servers>
+  <profiles>
+  	<profile>
+  	  <id>gae</id>
+  	  <activation><activeByDefault>true</activeByDefault></activation>
+  	  <properties>
+		<mysql.client.executable>/usr/bin/mysql</mysql.client.executable>
+		<mysql.root.password>password</mysql.root.password>
+	  </properties>
+  	</profile>
+  </profiles>
+</settings>
+#+END_EXAMPLE
+
+Building Aggregate from source files:
+5. In main repo folder use command =mvn package -Dmaven.test.skip=true= to build war file.
+6. Move Aggregate MySQL war to bitrock-installer (=cp ~/SoldeveloODK-Server/aggregate-mysql/target/aggregate-mysql-1.0.1.war ~/SoldeveloODK-Server/bitrock-installer/=).
+7. Go to aggregate repository, then bitrock-installer folder and use command =mvn clean install=
+8. Run InstallBuilder and open =bitrock-installer/buildWar.xml= file.
+9. Go to Packaging select Linux x86 64 bits from the list and click Build.
+10. Run generated file (default location is output in InstallBuilder folder).
+11. When asked for parent directory use docker-setup in aggregate repo.
+12. For platform choose MySQL, when asked about SSL choose yes.
+13. In Tomcat port configuration use default ports (=8080= and =8443=) and your IP address in your local network (=localhost= won't work - use =ifconfig= to find it; should look like =192.168.x.y=).
+14. When asked for database server hostname use =mysql= and default port =3306=
+15. Database authentication settings: username =odk= and password =password= database name: =odk=
+16. ODK Aggregate instance name =ODK Aggregate= and username =admin=
+17. Finish setup.
+
+Modify openssl.cnf file:
+1. Open openssl.cnf file for writing (defalut location: =/etc/ssl/openssl.cnf=).
+2. Find =[ v3_ca ]= and add lines =subjectAltName = @alternate_names= and =keyUsage = digitalSignature, keyEncipherment= below.
+3. Under =[ CA_default ]= section find =# copy_extensions = copy= and uncomment it (remove =#=).
+4. At the end of this file add section (replace =your_ip= with IP address used when building Aggregate):
+#+BEGIN_EXAMPLE
+[ alternate_names ]
+IP.1 = your_ip
+#+END_EXAMPLE
+
+
+Creating SSL self signed certificate:
+1. Create a directory for your certificates (ex. =mkdir cert=). Go to this directory (=cd cert=).
+2. Use OpenSSL to generate certificate: =sudo openssl req -x509 -nodes -days 365 -newkey rsa:4096 -keyout server.key -out server.crt -reqexts v3_req -extensions v3_ca=
+3. When asked for Common Name type IP address used when building Aggregate. Other answers are irrelevant.
+4. Convert certificate to DER format (needed later for Android Emulator): =openssl x509 -in server.crt -outform der -out server.der.crt=
+5. Convert certificate to PCKS12 (for Tomcat): =openssl pkcs12 -export -in server.crt -inkey server.key -out server.p12 -name test_server -caname root_ca=
+6. Use password =password=
+7. Form keystore (use =password= again): =keytool -importkeystore -destkeystore keystore.jks -srckeystore server.p12 -srcstoretype PKCS12 -srcalias test_server -destalias test_server=
+8. Move keystore.jks to docker-setup folder (ex.: =cp keystore.jks ~/SoldeveloODK-Server/docker-setup=)
+
+Docker deploy:
+1. Go to docker-setup folder in aggregate repo.
+2. Build docker images: =sudo docker-compose build=
+3. Start docker containers: =sudo docker-compose up --force-recreate=
+4. Aggregate should be available on =http://your.ip:8080= or =https://your.ip:8443= (your.ip should be replaced with your local ip).
+
+Adding certificate to device in Android emulator (example for Android 7.1):
+1. Run your device on emulator (for example with Android Studio).
+2. Go to platform-tools folder in Android SDK location (ex.: =cd ~/Android/Sdk/platform-tools=).
+3. Copy certificate in DER format to device: (ex.: =./adb push ~/cert/server.der.crt /sdcard/=).
+4. On emulator go to Settings -> Security -> Credential storage -> Install from SD card.
+5. Locate and open certificate file in emulator (search not only in SDCARD).
+6. Enter certificate name (I used my IP address) and choose VPN and apps as credential use.
+7. You could be prompted to set lock on device - use password or PIN without fingerprint.
+8. Restart emulator and certificate should be added as trusted.
+
+For tips on Server app configuration go to: [[https://github.com/benetech/SoldeveloODK-App/wiki/Allowing-syncing-to-Aggregate-as-an-anonymous-user-and-managing-form-data-from-Aggregate]]
+
+For instructions on setting up unit and integration tests go to: [[https://github.com/benetech/SoldeveloODK-App/wiki/How-to-run-tests-on-ODK-Aggregate]]

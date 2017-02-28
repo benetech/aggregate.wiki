@@ -1,0 +1,49 @@
+NOTE: To run tests you need Chromedriver, Selenium and Google Chrome installed and updated to the newest versions. You also need PostgreSQL and MySQL database servers installed.
+
+1.Create or edit settings.xml file for maven (default directory =~/.m2/= ). Make sure to use your own executable path and root password. You can also change ports used for tests here if you’d like. Example file:
+#+BEGIN_EXAMPLE
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                      http://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <servers>
+    <server>
+      <id>local.gae</id>
+      <username>mitchellsundt@gmail.com</username>
+      <password></password>
+    </server>
+  </servers>
+  <profiles>
+    <profile>
+      <id>odk</id>
+      <activation><activeByDefault>true</activeByDefault></activation>
+      <properties>
+        <mysql.client.executable>/usr/bin/mysql</mysql.client.executable>
+	<mysql.root.password>password</mysql.root.password>
+        <postgres.client.executable>/usr/bin/psql</postgres.client.executable>
+	<postgres.root.password>password</postgres.root.password>
+	<test.server.hostname>localhost</test.server.hostname>
+	<test.server.port>7070</test.server.port>
+	<test.server.secure.port>7443</test.server.secure.port>
+	<test.server.gae.monitor.port>7075</test.server.gae.monitor.port>
+	<webdriver.chrome.driver>/usr/bin/chromedriver</webdriver.chrome.driver>
+        <unix.display>:20.0</unix.display>
+        <localRepository>/.m2/repository</localRepository>
+      </properties>
+    </profile>
+  </profiles>
+</settings>
+#+END_EXAMPLE
+
+2.To run tests type in command line:
+#+BEGIN_EXAMPLE
+export DISPLAY=:20
+nohup sudo Xvfb :20 -ac
+#+END_EXAMPLE
+Open new tab in command line when necessary.
+Now go to your local repository of ODK Aggregate, and type in command line:
+=mvn clean install=
+
+Developing ODK Aggregate is described in the link below. You can skip =mvn package -Dmaven.test.skip=true= line.
+
+[[https://github.com/benetech/SoldeveloODK-App/wiki/Buidling-ODK-Aggregate-for-MySQL-and-docker-with-SSL-certificate]]

@@ -1,0 +1,7 @@
+### GAPS
+1. ODK 2.0 documentation seems to contradict itself sometimes, e.g. current rev, 208, in the ODK-Services documentation it is stated that reset app server functionality will delete tables that exist on the server but not on the device, while "OK-2.0 getting started rev208" documentation page states that it will merge the data.
+
+2. Code is sometimes poorly written and it lacks proper documentation e.g. javascripts responsible for form WebView. Variable names often are abbreviations, functions/classes have hundreds/thousands of lines, there are a lot of TODOs (some are pretty ridiculous like "understand what Nathan was trying to do here with a virtual element") and some methods have names like "shouldProbablyDisableButtons". Overall, code quality is very inconsistent throughout ODK-2.0 components, sometimes it is well documented and easily understandable but sometimes it is the opposite, and then it takes a lot of time to get into the code and understand it. Also some features (e.g. opening other page of survey than inital by url) do not work at all which makes it even worse. Files could be grouped in better way, and sometimes splitted into smaller components.
+
+### ENHANCEMENTS
+1. Fix video scaling in app.
