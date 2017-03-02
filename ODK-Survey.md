@@ -4,7 +4,7 @@ ODK Survey is a data collection application based upon HTML, CSS and Javascript.
 Once you have finalized a survey, you can upload the filled-in form to ODK Aggregate (or any OpenRosa 1.0 compatible server). This uses the same unidirectional submission mechanism as ODK Collect.
 It is required to install ODK Core onto device before attempting to run Survey. ODK Tables and ODK Sync also integrate well with ODK Survey, but are not mandatory.
 
-GitHub link: https://github.com/opendatakit/survey
+GitHub link: https://github.com/benetech/survey
 
 Differences between Survey and Collect
 
