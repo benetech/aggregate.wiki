@@ -10,8 +10,9 @@ A Java based tool that aggregates collected information into a central repositor
 * export data (e.g., as CSV files for spreadsheets, or as KML files for Google Earth), and
 * publish data to external systems (e.g., Google Spreadsheets or Google Fusion Tables).
 
-* Total downloads: 1,000,000+
-* Current version (September 8, 2016): ODK Aggregate v1.4.12
+**Total downloads: 1,000,000+**
+
+**Current version (September 8, 2016): ODK Aggregate v1.4.12**
  
 ## Deployment
 ### Deployment on
