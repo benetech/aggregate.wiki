@@ -24,11 +24,14 @@ A Java based tool that aggregates collected information into a central repositor
 ### Deployment considerations
 
 Deploying ODK Aggregate on cloud based services requires internet access, when Tomcat instance can run without it. In that case ODK Collect/Survey would be able to upload finalized forms after gaining access to the network containing the Tomcat deployment.
+
 On going support for Tomcat deployments would require periodic backups of the stored data.
 Google App Engine (as it is a cloud service) would be a more high-availablility server that the Tomcat.
 The less downtime we can tolerate, the more expensive a Tomcat deployment will be.
-For very large datasets (over 100,000 records) it highly likely that performance would be better when using MySQL/PostgreSQL rather than Google App Engine, as there is possibility for optimalization.
+
+For very large datasets (over 100,000 records) it highly likely that performance would be better when using MySQL/PostgreSQL rather than Google App Engine, as there is possibility for optimization.
 Google App Engine servers may be located anywhere in the world. Depending on the sensitivity of the data and specific storage rules/restrictions of a particular country or organization, the server infrastructure may not have all necessary locality guarantees or security precautions. In some circumstances, you might be able to use Encrypted Forms to achieve compliance. You should research and comply with applicable laws and regulations before storing data on Google App Engine. See the Google App Engine Terms of Service.
+
 Pricing (for Google App Engine): free of charge if you are collecting fewer that 2,000 responces and access the site only during the work day (not 24 hours a day). From ODK Aggregate page: "The http://opendatakit.appspot.com site, which is lightly used, typically costs just over the minimum charge of $2.10/week unless there are a lot of users that have set up publishing actions (we purge these periodically)".
  
 ## Connection between ODK Aggregate and mobile app
