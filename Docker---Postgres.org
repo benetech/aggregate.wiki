@@ -1,0 +1,1 @@
+The Dockerfile included in the benetech/aggregate project allows you to build a Docker container against a Postgres server.  See [[https://github.com/benetech/aggregate/blob/master/DOCKER_README.md][DOCKER_README.md]] for more information.
