@@ -16,7 +16,7 @@
 1. Delete sdcard/opendatakit directory
 1. Reinstall ODK Services
 1. Reinstall ODK Survey App
-1. Reconfigure server connection configuration
+1. Reconfigure server connection configuration using new site manager user
 1. Stop ODK Survey
 1. Stop ODK Services
 1. Load forms into sdcard/opendatakit
