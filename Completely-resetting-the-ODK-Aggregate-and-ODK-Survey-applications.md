@@ -17,6 +17,15 @@
 1. Reinstall ODK Services
 1. Reinstall ODK Survey App
 1. Reconfigure server connection configuration using new site manager user
+
+Do one of the following 2 "Set up forms"
+"via ODK Survey" does not work for me.
+
+## Set up Forms via ODK Aggregate
+1. Go to ODK Tables -> Current Tables -> Import Table
+1. Upload a zipped form
+
+## Set up Forms via ODK Survey
 1. Stop ODK Survey
 1. Stop ODK Services
 1. Load forms into sdcard/opendatakit
