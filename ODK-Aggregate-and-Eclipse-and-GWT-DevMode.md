@@ -36,4 +36,4 @@ The Maven directory structure does not mesh exactly with the directory structure
                1. Name: JDBC_PASSWORD Value: `odk_dev`
                1. Name: JDBC_SCHEMA Value: `odk_dev`
 
-... this page still in progress....
+Once you've completed the configuration, apply and run your changes.  It should launch a web server at http://127.0.0.1:8888 and open a GUI app called "GWT Development Mode".  When you go to the web page at http://127.0.0.1:8888, it should start with a message saying "Compiling" and then go to the ODK Aggregate page as normal.
