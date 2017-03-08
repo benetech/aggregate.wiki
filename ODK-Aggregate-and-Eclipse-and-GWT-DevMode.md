@@ -10,7 +10,7 @@ However, you will naturally want to use some sort of IDE when developing ODK Agg
 
 At this point you can right click on projects and select Run As -> maven install to run Maven commands.
 
-The Maven directory structure does not mesh exactly with the directory structure used in GWT documentation.  Here's how to set up a "Run As" configuration to run ODK Aggregate in DevMode.
+The Maven directory structure does not mesh exactly with the directory structure used in GWT documentation.  Here's how to set up a "Run As" configuration to run ODK Aggregate in DevMode.  Some of these instructions come from "[Google-Eclipse Plugin: Adding entry points to project](http://stackoverflow.com/questions/13211207/google-eclipse-plugin-adding-entry-points-to-project)."
 
 1. Open Run -> Run Configurations
 1. Create a new "Java Application" Run Configuration
@@ -32,8 +32,8 @@ The Maven directory structure does not mesh exactly with the directory structure
     1. Tab "Environment" 
            1. To use a database other than the database defined in your settings jar files, add environment variables here to define your database connection.  Here are example values for a database called odk_dev (with the same username and password.)
                1. Name: JDBC_URL Value: `jdbc:postgresql://localhost/odk_dev?autoDeserialize=true`
-               1. Name: JDBC_USERNAME Value: odk_dev
-               1. Name: JDBC_PASSWORD Value: odk_dev
-               1. Name: JDBC_SCHEMA Value: odk_dev
+               1. Name: JDBC_USERNAME Value: `odk_dev`
+               1. Name: JDBC_PASSWORD Value: `odk_dev`
+               1. Name: JDBC_SCHEMA Value: `odk_dev`
 
 ... this page still in progress....
