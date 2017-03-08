@@ -23,12 +23,12 @@ The Maven directory structure does not mesh exactly with the directory structure
     1. Tab "Classpath"
         1. Under "Bootstrap Entries" should be your JRE System Library (currently targeting Java 8)
         1. Under "User Entries"
-           1. aggregate-src folder
-           1. (using Advanced add folder button) aggregate-src/src/main/java
-           1. (using Advanced add folder button) aggregate-src/target/classes
+           1. You can remove the "aggregate-src" folder
+           1. (using Advanced add folder button) aggregate-src/src/main/java.  Move this to the top.
+           1. (using Advanced add folder button) aggregate-src/target/classes  Move this second from the top.
            1. Maven Dependencies (should already be there)
            1. Select "Add External Jars"
-               1. Browse to your Google Web Toolkit SDK folder and select all of the files that end in .jar.  We could probably cut this list down a bit but it doesn't seem to hurt to add them all.
+               1. Browse to your Google Web Toolkit SDK folder and select all of the files that start with gwt or validation and end in .jar.  We could probably cut this list down a bit but it doesn't seem to hurt to add them all.
     1. Tab "Environment" 
            1. To use a database other than the database defined in your settings jar files, add environment variables here to define your database connection.  Here are example values for a database called odk_dev (with the same username and password.)
                1. Name: JDBC_URL Value: `jdbc:postgresql://localhost/odk_dev?autoDeserialize=true`
